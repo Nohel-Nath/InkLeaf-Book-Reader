@@ -1,12 +1,12 @@
-import 'package:easy_flutter_boilerplate/app/app.dart';
-import 'package:easy_flutter_boilerplate/app/di/initializer/di_initializer.dart';
-import 'package:easy_flutter_boilerplate/app/di/service_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:inkleaf/app/app.dart';
+import 'package:inkleaf/app/di/service_locator.dart';
+
+import 'helpers/fake_auth_repository.dart';
 
 void main() {
   setUp(() async {
-    await getIt.reset();
-    await DiInitializer().init();
+    await setUpDiWithFakeAuth(FakeAuthRepository());
   });
 
   tearDown(() async {
@@ -15,6 +15,8 @@ void main() {
 
   testWidgets('App renders with router without crashing', (WidgetTester tester) async {
     await tester.pumpWidget(const App());
+    // The splash animates until it hands over to the login screen.
+    await tester.pump(const Duration(seconds: 4));
     await tester.pumpAndSettle();
 
     expect(find.byType(App), findsOneWidget);

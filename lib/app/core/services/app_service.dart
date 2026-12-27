@@ -1,5 +1,5 @@
-import 'package:easy_flutter_boilerplate/app/di/initializer/di_initializer.dart';
-import 'package:easy_flutter_boilerplate/app/di/service_locator.dart';
+import 'package:inkleaf/app/di/initializer/di_initializer.dart';
+import 'package:inkleaf/app/di/service_locator.dart';
 
 /// Singleton responsible for app-level bootstrap and teardown.
 class AppService {

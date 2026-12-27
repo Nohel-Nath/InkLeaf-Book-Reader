@@ -1,6 +1,6 @@
-import 'package:easy_flutter/easy_flutter.dart';
-import 'package:easy_flutter_boilerplate/app/domain/entities/product_entity.dart';
-import 'package:easy_flutter_boilerplate/app/domain/repository/product_repository.dart';
+import 'package:smart_book_reader/smart_book_reader.dart';
+import 'package:inkleaf/app/domain/entities/product_entity.dart';
+import 'package:inkleaf/app/domain/repository/product_repository.dart';
 
 class GetProductsUseCase extends NoParamUseCase<List<ProductEntity>> {
   final ProductRepository _repository;

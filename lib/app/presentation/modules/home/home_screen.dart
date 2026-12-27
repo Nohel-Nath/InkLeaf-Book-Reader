@@ -1,13 +1,38 @@
-import 'package:easy_flutter/easy_flutter.dart';
-import 'package:easy_flutter_boilerplate/app/domain/entities/product_entity.dart';
-import 'package:easy_flutter_boilerplate/app/presentation/base/screen_state.dart';
-import 'package:easy_flutter_boilerplate/app/presentation/modules/home/view_model/home_view_model.dart';
-import 'package:easy_flutter_boilerplate/app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smart_book_reader/smart_book_reader.dart';
+import 'package:inkleaf/app/presentation/base/screen_state.dart';
+import 'package:inkleaf/app/presentation/modules/home/model/book_item.dart';
+import 'package:inkleaf/app/presentation/modules/home/view_model/home_view_model.dart';
+import 'package:inkleaf/app/presentation/modules/home/widget/book_grid_item.dart';
+import 'package:inkleaf/app/presentation/modules/home/widget/featured_book_card.dart';
+import 'package:inkleaf/app/presentation/modules/home/widget/home_header.dart';
+import 'package:inkleaf/app/presentation/modules/home/widget/shelf_empty_view.dart';
+import 'package:inkleaf/app/presentation/modules/main/widget/bottom_nav_bar.dart';
+import 'package:inkleaf/app/presentation/shared/widget/load_failed_view.dart';
+import 'package:inkleaf/app/presentation/shared/widget/motion/rise_in.dart';
+import 'package:inkleaf/app/presentation/styles/colors.dart';
+import 'package:inkleaf/app/presentation/styles/dimens.dart';
+import 'package:inkleaf/app/presentation/styles/text_styles.dart';
+import 'package:inkleaf/app/routes/app_routes.dart';
 
+/// The Home tab: a greeting, the upload card, and "Recent uploads" with up to
+/// five books (the reader's own first, then the admin's newest classics).
+/// With no books from either source it shows an empty shelf instead.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  /// Switches the main tabs, e.g. to Library for "See all".
+  final ValueChanged<NavTab> onOpenTab;
+
+  /// The tab showing now. Coming back to Home reloads it, so a new name or
+  /// image set in Profile, or a book renamed or deleted in Library, shows
+  /// up here.
+  final DataState<NavTab> selectedTab;
+
+  const HomeScreen({
+    required this.onOpenTab,
+    required this.selectedTab,
+    super.key,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -19,75 +44,151 @@ class _HomeScreenState extends ScreenState<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    vm.loadProducts(onError: onError);
+    vm.watchUploads();
+    vm.load();
+  }
+
+  /// Opens Add a book, then reloads the shelf in case a book was added.
+  Future<void> _onUploadTapped() async {
+    await context.pushNamed(AppRoutes.addBook.name);
+    if (mounted) vm.load();
+  }
+
+  Future<void> _openReader(BookItem book) async {
+    await context.pushNamed(
+      AppRoutes.reader.name,
+      pathParameters: {'bookId': book.id},
+    );
+    if (mounted) vm.load();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Products'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.person_outline),
-            onPressed: () => context.pushNamed(AppRoutes.profile.name),
-            tooltip: 'Profile',
+    return StateBuilder<NavTab>(
+      state: widget.selectedTab,
+      listener: (tab) {
+        if (tab == NavTab.home) vm.load();
+      },
+      builder: (context, _, __) => _buildPage(),
+    );
+  }
+
+  Widget _buildPage() {
+    return RefreshIndicator(
+      color: brandPrimary,
+      onRefresh: vm.load,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          dimen_18,
+          dimen_4,
+          dimen_18,
+          dimen_24 + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          RiseIn(
+            index: 0,
+            child: MultiStateBuilder(
+              states: [vm.name, vm.avatar],
+              builder: (context, _, __) => HomeHeader(
+                greeting: vm.greetingAt(DateTime.now()),
+                name: vm.displayName,
+                initials: vm.initials,
+                avatar: vm.avatar.value,
+                onProfileTapped: () => widget.onOpenTab(NavTab.profile),
+                onUploadTapped: _onUploadTapped,
+              ),
+            ),
+          ),
+          RiseIn(
+            index: 1,
+            child: CommandBuilder<List<BookItem>>(
+              state: vm.books,
+              onLoading: (_) {
+                // Reloading with a shelf already on screen keeps showing it.
+                final shelf = vm.lastShelf;
+                if (shelf != null) return _buildShelfOrEmpty(shelf);
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Center(
+                    child: CircularProgressIndicator(color: brandPrimary),
+                  ),
+                );
+              },
+              onError: (_, __) => LoadFailedView(
+                title: 'Could not load your books',
+                message: vm.loadErrorMessage,
+                onRetry: vm.load,
+              ),
+              builder: (context, books, _) => _buildShelfOrEmpty(books ?? []),
+            ),
           ),
         ],
       ),
-      body: CommandBuilder<List<ProductEntity>>(
-        state: vm.products,
-        onLoading: (_) => const Center(child: CircularProgressIndicator()),
-        onError: (_, error) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+    );
+  }
+
+  Widget _buildShelfOrEmpty(List<BookItem> books) {
+    if (books.isEmpty) {
+      return ShelfEmptyView(
+        onBrowseExplore: () => widget.onOpenTab(NavTab.explore),
+      );
+    }
+    return _buildShelf(books);
+  }
+
+  Widget _buildShelf(List<BookItem> books) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: dimen_12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(error.toString()),
-              const SizedBox(height: 8),
-              ElevatedButton(
-                onPressed: () => vm.products.execute(),
-                child: const Text('Retry'),
+              const Text('Recent uploads', style: dialogTitle),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => widget.onOpenTab(NavTab.library),
+                child: const Text('See all', style: sectionLink),
               ),
             ],
           ),
         ),
-        builder: (context, products, _) {
-          if (products == null || products.isEmpty) {
-            return const Center(child: Text('No products found.'));
-          }
-          return ListView.builder(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: products.length,
-            itemBuilder: (context, index) {
-              final product = products[index];
-              return _ProductTile(
-                product: product,
-                onTap: () => context.pushNamed(
-                  AppRoutes.order.name,
+        FeaturedBookCard(
+          book: books.first,
+          onTap: () => _openReader(books.first),
+        ),
+        if (books.length > 1) _buildGrid(books.skip(1)),
+      ],
+    );
+  }
+
+  Widget _buildGrid(Iterable<BookItem> rest) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          const columnGap = 14.0;
+          final itemWidth = (constraints.maxWidth - columnGap) / 2;
+          return Wrap(
+            spacing: columnGap,
+            runSpacing: 18,
+            children: [
+              for (final book in rest)
+                SizedBox(
+                  width: itemWidth,
+                  child: BookGridItem(
+                    book: book,
+                    onTap: () => _openReader(book),
+                  ),
                 ),
-              );
-            },
+            ],
           );
         },
       ),
-    );
-  }
-}
-
-class _ProductTile extends StatelessWidget {
-  final ProductEntity product;
-  final VoidCallback? onTap;
-
-  const _ProductTile({required this.product, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: CircleAvatar(child: Text(product.id.toString())),
-      title: Text(product.name),
-      subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: onTap,
     );
   }
 }

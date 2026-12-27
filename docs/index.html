@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkLeaf: Privacy Policy and Account Deletion</title>
+<meta name="description" content="The Privacy Policy of InkLeaf, and how to delete your InkLeaf account and data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324708A'/%3E%3Cpath d='M46 16C30 16 20 26 18 40l-6 8m6-8h14l8-8' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef4f5;
+    --surface: #ffffff;
+    --ink: #132a35;
+    --ink-2: #56707a;
+    --ink-3: #97abb2;
+    --brand: #24708a;
+    --brand-soft: #e1f1f0;
+    --danger: #e5484d;
+    --danger-soft: #ffe9ea;
+    --line: #e3ecee;
+    --shadow: 0 4px 14px -6px rgba(28, 72, 92, .25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1a20;
+      --surface: #16262e;
+      --ink: #e8f1f4;
+      --ink-2: #a5bac2;
+      --ink-3: #6f858d;
+      --brand: #5cc2dd;
+      --brand-soft: #1a3640;
+      --danger: #ff7b80;
+      --danger-soft: #3a2024;
+      --line: #243942;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 56px; }
+
+  header { padding: 32px 0 20px; text-align: center; }
+  .logo {
+    width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px;
+    background: linear-gradient(145deg, #4fcfa8, #2c8e98 46%, #2e3b88);
+    display: grid; place-items: center;
+    box-shadow: 0 10px 24px -10px rgba(36, 112, 138, .7);
+  }
+  .logo svg { width: 34px; height: 34px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+  .tagline { margin: 4px 0 0; color: var(--ink-2); }
+
+  /* Tabs */
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; border-radius: 16px; background: var(--surface);
+    box-shadow: var(--shadow); margin: 8px 0 22px;
+    position: sticky; top: 8px; z-index: 5;
+  }
+  .tab {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 500;
+    padding: 12px 10px; border-radius: 12px; background: transparent; color: var(--ink-2);
+    transition: background .15s, color .15s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+  .tab.danger[aria-selected="true"] { background: var(--danger); color: #fff; }
+  .tab:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+  .panel[hidden] { display: none; }
+  .meta { color: var(--ink-3); font-size: 14px; margin: 0 0 16px; text-align: center; }
+
+  .summary {
+    background: linear-gradient(140deg, #3fbf9e, #2a7e92 48%, #2e3b88);
+    color: #fff; border-radius: 22px; padding: 18px 20px; margin-bottom: 18px;
+    font-weight: 500; line-height: 1.5;
+  }
+  .summary.danger { background: linear-gradient(140deg, #f0686c, #e5484d 55%, #b3343a); }
+
+  section.card {
+    background: var(--surface); border-radius: 22px; padding: 20px;
+    margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  section.card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  section.card p, section.card li { color: var(--ink-2); }
+  section.card p { margin: 10px 0 0; }
+  section.card ul, section.card ol { margin: 10px 0 0; padding-left: 22px; }
+  section.card li { margin: 6px 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--brand); }
+
+  /* Steps */
+  ol.steps { list-style: none; padding: 0; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step; position: relative; padding: 4px 0 4px 46px; margin: 12px 0;
+  }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--brand-soft); color: var(--brand); font-weight: 600;
+  }
+
+  .note {
+    border-radius: 14px; padding: 12px 14px; margin-top: 14px; font-size: 15px;
+    background: var(--brand-soft); color: var(--ink);
+  }
+  .note.danger { background: var(--danger-soft); }
+
+  .btn {
+    display: inline-block; margin-top: 14px; padding: 12px 18px; border-radius: 14px;
+    background: var(--brand); color: #fff; text-decoration: none; font-weight: 500;
+  }
+  .btn.danger { background: var(--danger); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); font-weight: 600; }
+  td { color: var(--ink-2); }
+  .table-scroll { overflow-x: auto; }
+
+  footer { text-align: center; color: var(--ink-3); font-size: 14px; margin-top: 28px; }
+  footer a { color: inherit; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tab { transition: none; }
+  }
+  @media print {
+    .tabs { display: none; }
+    .panel[hidden] { display: block; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C14 4 8 8 7 15l-3 5M7 15h6l4-4"/></svg>
+    </div>
+    <h1>InkLeaf</h1>
+    <p class="tagline">Read it. Mark it. Ask about it.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="InkLeaf legal pages">
+    <button class="tab" role="tab" id="tab-privacy" aria-controls="privacy" aria-selected="true" data-target="privacy">Privacy Policy</button>
+    <button class="tab danger" role="tab" id="tab-delete" aria-controls="delete-account" aria-selected="false" data-target="delete-account">Delete Account</button>
+  </div>
+
+  <!-- ===================== PRIVACY POLICY ===================== -->
+  <main>
+  <div class="panel" id="privacy" role="tabpanel" aria-labelledby="tab-privacy">
+    <p class="meta">Last updated: 9 November 2026</p>
+
+    <div class="summary">
+      Your books are yours. They stay private unless you choose to share them,
+      and you can delete your account and everything in it at any time.
+    </div>
+
+    <section class="card">
+      <h2>Who we are</h2>
+      <p>InkLeaf (&ldquo;the app&rdquo;, &ldquo;we&rdquo;) is a PDF reading app that lets you read books,
+      bookmark and mark pages, record voice notes, ask an AI questions about a book, and
+      share books with other readers. This policy explains what data the app handles and why.</p>
+    </section>
+
+    <section class="card">
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Your account:</strong> your email address and a password. The password is handled by our sign-in provider and we never see it in readable form.</li>
+        <li><strong>Your profile:</strong> the name and profile picture you choose to add.</li>
+        <li><strong>Your books:</strong> the PDF files you upload, the cover picture made from the first page, and the title you give each book.</li>
+        <li><strong>Your reading:</strong> your place in each book, bookmarks, marks and drawings on pages, voice notes you record, and your chats with the AI.</li>
+        <li><strong>Reports and sharing:</strong> books you send for review or share in Explore, and any report you send about an item.</li>
+      </ul>
+      <p>The app has <strong>no advertising</strong> and no analytics or tracking tools.</p>
+    </section>
+
+    <section class="card">
+      <h2>How we use it</h2>
+      <p>Only to run the app: to sign you in, keep your library and reading progress, show your
+      marks and notes, answer your questions about a book, and review what is shared in Explore.
+      We do not sell your data.</p>
+    </section>
+
+    <section class="card">
+      <h2>Ask AI and Google Gemini</h2>
+      <p>When you ask a question about a book, the <strong>text of that book and your question</strong>
+      are sent through our server to Google&rsquo;s Gemini service, which writes the answer. This happens
+      only when you use Ask AI. Please do not put anything in a chat that you would not want
+      processed this way. Answers come from an AI and can be wrong.</p>
+    </section>
+
+    <section class="card">
+      <h2>Who can see your books</h2>
+      <ul>
+        <li>A book is <strong>private to you</strong> until you share it.</li>
+        <li>A shared book is reviewed by our team and, once approved, can be seen by other readers in Explore. You can stop sharing at any time and the book becomes private again.</li>
+        <li>Your marks, voice notes and chats are never shown to other readers.</li>
+        <li>Our team may open a book that was shared or reported, to review it.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Permissions</h2>
+      <ul>
+        <li><strong>Camera:</strong> only to take a profile picture.</li>
+        <li><strong>Microphone:</strong> only to record voice notes.</li>
+      </ul>
+      <p>Choosing a picture from your gallery needs no permission. You can turn either permission off in your phone&rsquo;s Settings.</p>
+    </section>
+
+    <section class="card">
+      <h2>Service providers</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Provider</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Supabase</td><td>Sign-in, and storing your account, books, marks, voice notes and chats.</td></tr>
+            <tr><td>Google (Gemini)</td><td>Writing answers in Ask AI, using the book text and your question.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Data is sent over encrypted connections. Books you have opened are also kept in your phone&rsquo;s
+      cache so they open faster. A PDF you open from another app without signing in is read on your phone
+      and is not uploaded.</p>
+    </section>
+
+    <section class="card">
+      <h2>Your choices and rights</h2>
+      <ul>
+        <li>Change your name or picture on the Profile page.</li>
+        <li>Delete a book, a mark, a voice note or a chat whenever you like.</li>
+        <li>Delete your whole account: see the <a href="#delete-account" data-go="delete-account">Delete Account</a> tab.</li>
+        <li>To ask what data we hold about you, or to have it corrected, write to us at the address below.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Children</h2>
+      <p>InkLeaf is not meant for children under 13, and we do not knowingly collect their data.
+      If you believe a child has given us data, contact us and we will delete it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Changes to this policy</h2>
+      <p>If we change how we handle your data, we will update this page and the date at the top.</p>
+    </section>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <p>Questions about your privacy? Write to
+      <a href="mailto:nohelcse16@gmail.com?subject=InkLeaf%20privacy">nohelcse16@gmail.com</a>.</p>
+    </section>
+  </div>
+
+  <!-- ===================== DELETE ACCOUNT ===================== -->
+  <div class="panel" id="delete-account" role="tabpanel" aria-labelledby="tab-delete" hidden>
+    <p class="meta">InkLeaf &middot; Account and data deletion</p>
+
+    <div class="summary danger">
+      You can delete your InkLeaf account and all its data yourself, inside the app, in under a minute.
+      This cannot be undone.
+    </div>
+
+    <section class="card">
+      <h2>Delete your account in the app</h2>
+      <ol class="steps">
+        <li>Open <strong>InkLeaf</strong> and sign in.</li>
+        <li>Go to the <strong>Profile</strong> tab.</li>
+        <li>Scroll down and tap <strong>Delete account</strong>.</li>
+        <li>Enter your <strong>password</strong> to confirm it is you.</li>
+        <li>Your account is deleted and you are taken to a confirmation screen.</li>
+      </ol>
+      <div class="note danger"><strong>Warning:</strong> deletion is permanent. We cannot restore an account or its books afterwards.</div>
+    </section>
+
+    <section class="card">
+      <h2>What is deleted</h2>
+      <ul>
+        <li>Your login (email address and password).</li>
+        <li>Your profile: name and profile picture.</li>
+        <li>All books you uploaded, and their cover pictures.</li>
+        <li>Your bookmarks, marks and drawings, and your reading progress.</li>
+        <li>Your voice notes and their audio recordings.</li>
+        <li>Your AI chats and messages.</li>
+        <li>Books you shared in Explore (they go with your books), and the reports you sent.</li>
+      </ul>
+      <p>Files on your own phone, such as books kept in the app&rsquo;s cache, are removed when you uninstall the app
+      or clear its storage.</p>
+    </section>
+
+    <section class="card">
+      <h2>Can&rsquo;t open the app?</h2>
+      <p>If you can no longer sign in, or you uninstalled the app, email us from the address you registered with
+      and ask us to delete your account. For your safety we may ask you to confirm that the address is yours.</p>
+      <a class="btn danger" href="mailto:nohelcse16@gmail.com?subject=InkLeaf%20account%20deletion%20request&amp;body=Please%20delete%20my%20InkLeaf%20account%20and%20all%20its%20data.%0A%0ARegistered%20email%3A%20">Email a deletion request</a>
+      <div class="note">Send it from the email address of the account you want deleted, and say that you want the account and all of its data deleted.</div>
+    </section>
+
+    <section class="card">
+      <h2>Only want to remove some data?</h2>
+      <ul>
+        <li><strong>A book:</strong> open its options in your library and delete it.</li>
+        <li><strong>A mark, voice note or chat:</strong> open it and delete it. Press and hold a chat or bookmark to remove it.</li>
+        <li><strong>Stop sharing a book:</strong> use the book&rsquo;s share options, and it becomes private again.</li>
+      </ul>
+    </section>
+  </div>
+  </main>
+
+  <noscript>
+    <p class="meta">JavaScript is off, so both pages are shown one after the other.</p>
+    <style>.panel[hidden]{display:block!important}.tabs{display:none}</style>
+  </noscript>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> InkLeaf. All rights reserved.</p>
+    <p>
+      <a href="#privacy" data-go="privacy">Privacy Policy</a> &middot;
+      <a href="#delete-account" data-go="delete-account">Delete Account</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ids = ['privacy', 'delete-account'];
+  var tabs = document.querySelectorAll('.tab');
+  var titles = {
+    'privacy': 'InkLeaf: Privacy Policy',
+    'delete-account': 'InkLeaf: Delete Account'
+  };
+
+  function show(id, updateHash) {
+    if (ids.indexOf(id) < 0) id = 'privacy';
+    ids.forEach(function (name) {
+      document.getElementById(name).hidden = name !== id;
+    });
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-selected', String(tab.dataset.target === id));
+      tab.tabIndex = tab.dataset.target === id ? 0 : -1;
+    });
+    document.title = titles[id];
+    if (updateHash && location.hash !== '#' + id) {
+      history.pushState(null, '', '#' + id);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { show(tab.dataset.target, true); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      show(next.dataset.target, true);
+    });
+  });
+
+  document.querySelectorAll('[data-go]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      show(link.dataset.go, true);
+    });
+  });
+
+  window.addEventListener('hashchange', function () {
+    show(location.hash.replace('#', ''), false);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  show(location.hash.replace('#', ''), false);
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
-import 'package:easy_flutter/easy_flutter.dart';
-import 'package:easy_flutter_boilerplate/app/utils/route_ext.dart';
+import 'package:smart_book_reader/smart_book_reader.dart';
+import 'package:inkleaf/app/utils/route_ext.dart';
 import 'package:flutter/material.dart';
 
 abstract class ScreenState<T extends StatefulWidget> extends BaseState<T> {

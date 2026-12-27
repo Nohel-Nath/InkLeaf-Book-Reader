@@ -1,4 +1,4 @@
-import 'package:easy_flutter_boilerplate/app/domain/entities/product_entity.dart';
+import 'package:inkleaf/app/domain/entities/product_entity.dart';
 
 class ProductResponse {
   final int id;

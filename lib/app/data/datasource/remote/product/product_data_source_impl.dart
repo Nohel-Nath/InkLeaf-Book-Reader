@@ -1,5 +1,5 @@
-import 'package:easy_flutter_boilerplate/app/data/datasource/remote/product/product_data_source.dart';
-import 'package:easy_flutter_boilerplate/app/data/model/response/product_response.dart';
+import 'package:inkleaf/app/data/datasource/remote/product/product_data_source.dart';
+import 'package:inkleaf/app/data/model/response/product_response.dart';
 
 class ProductDataSourceImpl implements ProductDataSource {
   @override

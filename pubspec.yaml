@@ -1,5 +1,5 @@
-name: easy_flutter_boilerplate
-description: "A new Flutter boilerplate that will help setting up new project."
+name: inkleaf
+description: "InkLeaf: read PDFs, mark them up, and ask AI about them."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -25,8 +25,8 @@ dependencies:
   flutter:
     sdk: flutter
 
-  easy_flutter:
-    path: packages/easy_flutter/
+  smart_book_reader:
+    path: packages/smart_book_reader/
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -38,6 +38,19 @@ dependencies:
     sdk: flutter    # brings in the Material/Cupertino delegates
   intl: 0.20.2
   collection: 1.19.1
+  flutter_dotenv: ^6.0.1
+  image_cropper: ^12.2.1
+  image_picker: ^1.2.2
+  permission_handler: ^12.0.1
+  supabase_flutter: ^2.12.4
+  file_picker: ^13.3.0
+  pdfrx: ^2.2.24
+  path_provider: ^2.1.6
+  http: ^1.6.0
+  record: ^6.2.1
+  just_audio: ^0.10.6
+  uuid: ^4.6.0
+  lottie: ^3.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -54,6 +67,31 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   generate: true
+
+  assets:
+    - .env
+    - assets/lottie/
+
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit-Regular.ttf
+        - asset: assets/fonts/Outfit-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Outfit-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Outfit-Bold.ttf
+          weight: 700
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata-Regular.ttf
+        - asset: assets/fonts/Literata-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Literata-SemiBold.ttf
+          weight: 600
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

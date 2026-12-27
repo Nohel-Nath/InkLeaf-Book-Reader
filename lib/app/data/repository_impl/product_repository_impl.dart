@@ -1,7 +1,7 @@
-import 'package:easy_flutter/easy_flutter.dart';
-import 'package:easy_flutter_boilerplate/app/data/datasource/remote/product/product_data_source.dart';
-import 'package:easy_flutter_boilerplate/app/domain/entities/product_entity.dart';
-import 'package:easy_flutter_boilerplate/app/domain/repository/product_repository.dart';
+import 'package:smart_book_reader/smart_book_reader.dart';
+import 'package:inkleaf/app/data/datasource/remote/product/product_data_source.dart';
+import 'package:inkleaf/app/domain/entities/product_entity.dart';
+import 'package:inkleaf/app/domain/repository/product_repository.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
   final ProductDataSource _dataSource;

@@ -1,3 +1,3 @@
-import 'package:easy_flutter/easy_flutter.dart';
+import 'package:smart_book_reader/smart_book_reader.dart';
 
 class OrderViewModel extends ViewModel {}
