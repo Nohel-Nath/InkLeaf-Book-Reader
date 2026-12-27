@@ -51,10 +51,15 @@ dependencies:
   just_audio: ^0.10.6
   uuid: ^4.6.0
   lottie: ^3.3.3
-# android_file_picker 2.4.1 (pulled in by file_picker 13.6) does not compile;
-# 2.1.2 is the version that built.
+# Newer file_picker plugin releases do not build here. These are the versions
+# that did, and they only work together.
 dependency_overrides:
   android_file_picker: 2.1.2
+  file_picker_platform_interface: 4.2.0
+  file_picker_darwin: 2.4.0
+  file_picker_linux: 2.0.2
+  windows_file_picker: 2.0.1
+  file_picker_web: 4.2.0
 
 dev_dependencies:
   flutter_test:
